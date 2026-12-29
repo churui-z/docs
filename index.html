@@ -362,10 +362,10 @@
     }
   </style>
   <script charset="UTF-8" id="LA_COLLECT" src="https://sdk.51.la/js-sdk-pro.min.js"></script>
-  <script>LA.init({id:"3SIAWN9xSnHgISdg",ck:"3SIAWN9xSnHgISdg"})</script>
+  <script>LA.init({id:"3SIAWN9xSnHgISdg",ck:"3SIAWN9xSnHgISdg",autoTrack:true,hashMode:true})</script>
 </head>
 <body class="is-bait">
-  <audio id="laughAudio" src="laugh.mp3" preload="auto" playsinline></audio>
+  <audio id="laughAudio" src="laugh.mp3?v=2" preload="auto" playsinline></audio>
 
   <main class="shell">
     <!-- 第一幕：模拟资料分享诱饵页 -->
@@ -421,7 +421,7 @@
       </header>
 
       <section class="safety-note" aria-label="实验安全说明">
-        <p>这是我们《国家安全教育》课的网络安全实践作业。页面为纯静态网页，<strong>不会收集你的账号、密码或任何个人隐私</strong>。</p>
+        <p>这是我们《国家安全教育》课的网络安全实践作业。页面为纯静态网页，<strong>不会收集你的账号、密码或个人身份信息，仅记录匿名访问次数用于课程调研</strong>。</p>
         <div class="privacy-proof" aria-label="隐私边界">
           <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>无信息填写</span>
           <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>无权限申请</span>
@@ -477,7 +477,7 @@
         <div class="section-heading">
           <div>
             <h2 id="reportTitle">刚才的点击记录</h2>
-            <p>仅在本机计时，不会上传个人记录</p>
+            <p>仅在本机计时，不上传个人身份</p>
           </div>
           <span class="section-code">LOCAL</span>
         </div>
@@ -579,6 +579,7 @@
       var accordionTrigger = document.getElementById("accordionTrigger");
       var accordionPanel = document.getElementById("accordionPanel");
       var copyButton = document.getElementById("copyLink");
+      var surveyLink = document.getElementById("surveyLink");
       var toast = document.getElementById("toast");
       var themeColor = document.getElementById("themeColor");
 
@@ -621,6 +622,17 @@
 
         elapsedSeconds = ((Date.now() - pageLoadTime) / 1000).toFixed(1);
         try { if (window.LA && LA.track) LA.track('bait_clicked', { elapsed: elapsedSeconds }); } catch (e) {}
+        try {
+          var elapsedNumber = Number(elapsedSeconds);
+          if (elapsedNumber < 3.0) {
+            window.location.hash = 'click-0to3s';
+          } else if (elapsedNumber <= 8.0) {
+            window.location.hash = 'click-3to8s';
+          } else {
+            window.location.hash = 'click-over8s';
+          }
+        } catch (e) {}
+        try { surveyLink.href = "https://v.wjx.cn/vm/Y0bQ6Q0.aspx?sojumpparm=" + encodeURIComponent(elapsedSeconds + "s"); } catch (e) {}
         // Umami 自定义事件示例：if (window.umami) umami.track('bait_clicked', { elapsed: elapsedSeconds });
 
         elapsedValue.textContent = elapsedSeconds;

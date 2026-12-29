@@ -621,7 +621,11 @@
         }
 
         elapsedSeconds = ((Date.now() - pageLoadTime) / 1000).toFixed(1);
-        try { if (window.LA && LA.track) LA.track('bait_clicked', { elapsed: elapsedSeconds }); } catch (e) {}
+        try {
+          if (window.LA && typeof LA.track === 'function') {
+            LA.track('bait_clicked');
+          }
+        } catch (e) {}
         try {
           var elapsedNumber = Number(elapsedSeconds);
           if (elapsedNumber < 3.0) {
